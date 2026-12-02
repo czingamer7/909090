@@ -1,0 +1,31 @@
+
+name: TECH Cloud PC - Windows 2022
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: windows-2022
+    timeout-minutes: 360
+
+    steps:
+      - name: Preparar Windows
+        shell: pwsh
+        run: |
+          Write-Host "Windows iniciado!"
+          Write-Host "Informações do sistema:"
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
+
+      - name: Verificar hardware
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_Processor |
+            Select-Object Name
+
+          Get-CimInstance Win32_VideoController |
+            Select-Object Name, AdapterRAM
+            
